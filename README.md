@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Meterline cost optimiser
 
-## Getting Started
+A free tool that answers one question for anyone paying for an LLM API: which cheaper model would
+do the same job, and what are the pricing levers you are not using? You describe your workload in
+plain English or in a form, and get a cost breakdown with a downgrade recommendation, caching,
+batch, routing and committed-capacity savings, plus a public report URL you can share.
 
-First, run the development server:
+Status: Day 1 of 6. The cost engine, the schema, the prompt and the tests are in; the UI, storage,
+email and deployment are not. See `BUILD_LOG.md`.
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm test          # 10 tests
+npm run typecheck
+npm run lint
+npm run dev       # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Environment variables (none needed on Day 1; listed here as they land):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+LLM_API_KEY=            # server only, never in the client bundle
+LLM_DAILY_SPEND_CAP_USD=5
+DATABASE_URL=           # report and lead storage
+EMAIL_API_KEY=          # transactional email
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Decisions
 
-## Learn More
+1. **Deterministic cost engine, LLM only at the edge.** The model turns words into structured
+   workload lines and nothing else. Money maths in a language model is a bug waiting to happen,
+   and the brief's whole point is knowing where not to use AI.
+2. **Levers applied in a fixed order to a running total.** Downgrade, then caching on the
+   replacement model, then batch on the waitable share, then routing on what is left, then
+   committed capacity. This is what stops the tool double counting a caching saving on a model the
+   user has already been told to leave.
+3. **Zod at the LLM boundary.** The model's JSON is untrusted input; one schema validates it and
+   types it, and a failure falls back to the manual form with the reason shown.
+4. **Next.js App Router.** One deployable unit for the pages, the API routes that hold the key, and
+   the OG image route, with no separate backend to keep in sync.
+5. **Prices as data with provenance.** Each model carries its official pricing URL, the date it was
+   checked, and a `verified` flag, so the app can refuse to look confident while a number is stale.
 
-To learn more about Next.js, take a look at the following resources:
+## Screenshots and demo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Not yet: the UI lands on Day 2-3. The deployed URL goes here once it exists.
