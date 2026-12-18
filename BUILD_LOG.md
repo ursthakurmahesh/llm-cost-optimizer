@@ -34,5 +34,21 @@ session, so there is no public table to cite and no Groq model is in the engine 
 **Tomorrow:** Settle the sixth provider, then the workload form with persisted state and the
 review screen.
 
+## Day 3 — 2026-12-19
+**Hours worked:** 3
+**Shipped today:** The results page, the one people screenshot: three headline numbers, a lever
+chart drawn as plain SVG so it survives a screenshot and needs no chart library, a per-line
+breakdown with the recommended change and its reason, a top-three options table per line, and
+the honest verdict branches (large saving, modest, or already at the floor with a price-drop
+signup instead of invented savings). The form now saves and hands off to /report. Options are
+ordered with the ones that clear the quality bar first, cheapest first, because a below-the-bar
+model above the recommendation reads as a bug even when the maths is right. Verified by
+rendering both pages in headless Chromium at 1280px and looking at the images, which is how that
+ordering bug was caught. 23 tests, typecheck, lint and build all green.
+**Learned:** Numbers that are correct can still read as wrong. The first render put GPT-6 Luna at
+$14 above DeepSeek Flash at $38 as the recommendation, and no unit test would have flagged it.
+**Stuck on:** Groq is still out of the engine, so the tool covers five of the six providers.
+**Tomorrow:** The public share URL with the generated Open Graph image, then lead capture.
+
 _Note: the assignment arrived on 15 December and work began on 17 December. There are no
 entries for 15 and 16 because no work happened on those days._

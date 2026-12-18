@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { MODELS } from '@/lib/pricing';
 import { computeReport } from '@/lib/costEngine';
@@ -23,6 +24,7 @@ const QUALITY = [
 ] as const;
 
 export function WorkloadForm() {
+  const router = useRouter();
   const [state, setState] = useState<FormState>({ lines: [blankLine(1)] });
   const [hydrated, setHydrated] = useState(false);
   const [report, setReport] = useState<ReportResult | null>(null);
@@ -81,7 +83,9 @@ export function WorkloadForm() {
       return;
     }
     setError(null);
+    saveFormState(parsed.data, window.localStorage);
     setReport(computeReport(parsed.data.lines.map(toWorkloadLine)));
+    router.push('/report');
   }
 
   return (

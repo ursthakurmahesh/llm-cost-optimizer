@@ -197,18 +197,30 @@ function cheapestModel(line: WorkloadLine, models: ModelPrice[]): ModelPrice | u
   return models.reduce((cheap, m) => (costFor(m, line) < costFor(cheap, line) ? m : cheap));
 }
 
+/**
+ * The three options worth showing: first the ones that actually clear the bar,
+ * cheapest first, then the cheaper ones that would cost quality. Showing a
+ * below-the-bar model above the recommendation reads as a mistake even when the
+ * numbers are right.
+ */
 function topOptions(line: WorkloadLine, models: ModelPrice[]): ModelOption[] {
-  return [...models]
-    .sort((a, b) => costFor(a, line) - costFor(b, line))
-    .slice(0, 3)
-    .map((m) => ({
-      modelId: m.id,
-      monthlyCost: round2(costFor(m, line)),
-      tier: m.tier,
-      tradeoff: meetsRequirement(m.tier, line.taskType, line.quality)
-        ? 'Meets your quality bar.'
-        : 'Cheaper than your bar allows; expect quality loss on this task.',
-    }));
+  const scored = models.map((m) => ({
+    model: m,
+    meets: meetsRequirement(m.tier, line.taskType, line.quality),
+    cost: costFor(m, line),
+  }));
+  scored.sort((a, b) => {
+    if (a.meets !== b.meets) return a.meets ? -1 : 1;
+    return a.cost - b.cost;
+  });
+  return scored.slice(0, 3).map(({ model, meets, cost }) => ({
+    modelId: model.id,
+    monthlyCost: round2(cost),
+    tier: model.tier,
+    tradeoff: meets
+      ? 'Meets your quality bar.'
+      : 'Cheaper than your bar allows; expect quality loss on this task.',
+  }));
 }
 
 function oneSentenceReason(
