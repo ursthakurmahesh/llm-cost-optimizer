@@ -20,7 +20,11 @@ then build the workload form with persisted state.
 the URL and the date recorded in PRICING_SOURCES.md: four OpenAI models, three Anthropic, three
 Gemini, two DeepSeek and Mistral Large, with the cache-write, cache-read and batch rules written
 down per provider. Added a test that fails if any model lacks a source URL, a checked date or a
-verified flag, so a guessed price cannot slip in.
+verified flag, so a guessed price cannot slip in. Also shipped the workload form: multiple
+lines, provider and model pickers, token and volume inputs, quality and task pickers, the two
+sliders for repeated prefix and waitable traffic, state persisted to localStorage and validated
+with the same schema the engine uses, and a live savings summary on the landing page. 18 tests
+passing, typecheck, lint and the production build all green.
 **Learned:** The market moved a long way since the models I would have written from memory: the
 current OpenAI line is GPT-6.3 Astra down to GPT-6 Luna, Anthropic is Fable 5.2 / Sonnet 5.5 /
 Haiku 5.5, Google is Gemini 4 Carbon / Neon / Hydrogen. Reading the pages rather than recalling
