@@ -14,7 +14,8 @@ import {
   type FormLine,
   type FormState,
 } from '@/lib/workloadForm';
-import type { ReportResult } from '@/lib/types';
+import { IntakeBox } from '@/components/IntakeBox';
+import type { ReportResult, WorkloadLine } from '@/lib/types';
 
 const TASK_TYPES = ['chat', 'classification', 'summarisation', 'code', 'rag', 'agentic'] as const;
 const QUALITY = [
@@ -74,6 +75,14 @@ export function WorkloadForm() {
     setReport(null);
   }
 
+  // The AI intake fills the same state the manual form edits, so the review
+  // screen and the validation are the ones already built, not a second copy.
+  function applyIntake(lines: WorkloadLine[]) {
+    setState({ lines: lines.map((line) => ({ ...line })) });
+    setReport(null);
+    setError(null);
+  }
+
   function calculate() {
     const parsed = formStateSchema.safeParse(state);
     if (!parsed.success) {
@@ -90,6 +99,8 @@ export function WorkloadForm() {
 
   return (
     <div className="space-y-8">
+      <IntakeBox onApply={applyIntake} />
+
       {state.lines.map((line, index) => (
         <fieldset key={line.id} className="rounded-xl border border-neutral-200 p-5">
           <legend className="px-2 text-sm font-semibold">Line {index + 1}</legend>
