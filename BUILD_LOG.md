@@ -34,9 +34,9 @@ session, so there is no public table to cite and no Groq model is in the engine 
 **Tomorrow:** Settle the sixth provider, then the workload form with persisted state and the
 review screen.
 
-## Day 3 — 2026-12-19
-**Hours worked:** 3
-**Shipped today:** The results page, the one people screenshot: three headline numbers, a lever
+## Day 3 — 2026-12-18
+**Hours worked:** 2
+**Shipped today:** Same calendar day as Day 2, work ran on. The results page, the one people screenshot: three headline numbers, a lever
 chart drawn as plain SVG so it survives a screenshot and needs no chart library, a per-line
 breakdown with the recommended change and its reason, a top-three options table per line, and
 the honest verdict branches (large saving, modest, or already at the floor with a price-drop
