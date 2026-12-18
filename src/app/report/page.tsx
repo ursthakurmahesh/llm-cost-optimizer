@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { LeverChart } from '@/components/LeverChart';
+import { SharePanel } from '@/components/SharePanel';
 import { computeReport } from '@/lib/costEngine';
 import { MODELS } from '@/lib/pricing';
 import { buildReportView, type ReportView } from '@/lib/reportView';
@@ -148,6 +149,8 @@ export default function ReportPage() {
           </p>
         )}
       </section>
+
+      <SharePanel />
 
       <p className="mt-8 text-xs text-neutral-500">
         Prices are list prices checked against each provider&apos;s own pricing page, and the
