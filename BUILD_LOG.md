@@ -56,5 +56,30 @@ $14 above DeepSeek Flash at $38 as the recommendation, and no unit test would ha
 **Stuck on:** Groq is still out of the engine, so the tool covers five of the six providers.
 **Tomorrow:** The public share URL with the generated Open Graph image, then lead capture.
 
+## Day 4 — 2026-12-18
+**Hours worked:** 2
+**Shipped today:** The plain-English intake, wired end to end: a textarea on the landing page, a
+server route that calls an OpenAI-compatible endpoint with the prompt and schema that were already
+in the repo, validation of the reply, and a reconciliation step against the price table (a model the
+engine cannot price is replaced by the provider's mid-tier one and marked as a guess). Every failure
+mode falls back to the manual form with a readable reason: no key, timeout, provider error, JSON
+that fails the schema. The share loop is in too: `POST /api/reports` stores the workload,
+`/r/[id]` is the public page, `/r/[id]/opengraph-image` draws a 1200x630 card from the stored
+report, and the metadata carries the OG and Twitter tags. Around both: a per-IP rate limit, a
+2000-character input cap, and a hard daily LLM ceiling that refuses the call before it spends
+anything.
+**Learned:** A public report has to be a snapshot, not a live recomputation: a link somebody pasted
+into Slack should not change because a pricing page changed. The second lesson was smaller and
+sharper. The image renderer refuses any box with more than one child unless it declares
+`display: flex`, and the error only appears when the image is requested, not at build. I now fetch
+the OG image on every visual pass instead of trusting the page that links to it.
+**Stuck on:** The share card points at a host that does not exist yet: `metadataBase` comes from
+`NEXT_PUBLIC_SITE_URL`, so previews are only correct once the deploy URL is known. The lead store
+needs a Postgres URL, which is part of the same decision.
+**Tomorrow:** Lead capture: the form, the record, the transactional email with the report link, and
+the abuse rules around it. Then GTM, unit economics, metrics and landing copy.
+
 _Note: the assignment arrived on 15 December and work began on 17 December. There are no
-entries for 15 and 16 because no work happened on those days._
+entries for 15 and 16 because no work happened on those days. Day 4 is dated the 18th as well,
+because the build ran late: the commit history is the honest record of when each piece landed._
+

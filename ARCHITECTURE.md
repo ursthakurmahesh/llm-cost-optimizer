@@ -37,11 +37,23 @@ flowchart TD
 
 ## Keeping LLM cost and latency bounded
 
-- One LLM call per intake, a hard input length cap, and a 12 second timeout.
-- A hard daily spend cap on the key, enforced in code as a counter and at the provider as a
-  budget; when the cap is hit the intake falls back to the manual form and says so.
-- Per-IP rate limiting on both the intake and the lead form.
+- One LLM call per intake, a 2000-character input cap, and a 15 second timeout.
+- A hard daily ceiling on the key. Each call's worst case is priced from the model's own list rate
+  and the route refuses before spending if the day's total plus that estimate would cross the cap;
+  the actual cost from the provider's token counts is what gets recorded. When the cap is hit the
+  intake falls back to the manual form and says so.
+- Per-IP rate limiting on the intake (5 per 10 minutes), on share-link creation (20 an hour) and on
+  the lead form. It is an in-memory fixed window: correct on one instance, and the note in
+  `rateLimit.ts` says so rather than pretending otherwise.
 - Everything after intake is deterministic, so a report costs nothing to recompute.
+
+## Storage
+
+One `Store` interface, two implementations: Postgres when `DATABASE_URL` is set (Neon, Supabase or
+any Postgres; tables created on first use, every value a bound parameter) and a file store under
+`.data` for local development. A shared report is stored as a snapshot of the workload and the
+rendered numbers, keyed by a short id; leads are a separate record keyed by that id, which is why
+the public page cannot show an email even by accident.
 
 ## At 10,000 reports a day
 
