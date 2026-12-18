@@ -5,8 +5,12 @@ do the same job, and what are the pricing levers you are not using? You describe
 plain English or in a form, and get a cost breakdown with a downgrade recommendation, caching,
 batch, routing and committed-capacity savings, plus a public report URL you can share.
 
-Status: Day 1 of 6. The cost engine, the schema, the prompt and the tests are in; the UI, storage,
-email and deployment are not. See `BUILD_LOG.md`.
+Status: Day 3 of 6. Built: the verified price table, the deterministic cost engine, the
+plain-English intake schema and prompt, the workload form with persisted state, and the results
+page with the lever chart and per-line options. Not built yet: the public share URL and Open
+Graph image, lead capture and storage, transactional email, rate limiting, and the deploy. The
+day-by-day record is in `BUILD_LOG.md`; the two files that are his to write are marked as
+placeholders.
 
 ## Quick start
 
@@ -43,6 +47,12 @@ EMAIL_API_KEY=          # transactional email
 5. **Prices as data with provenance.** Each model carries its official pricing URL, the date it was
    checked, and a `verified` flag, so the app can refuse to look confident while a number is stale.
 
-## Screenshots and demo
+## Screenshots
 
-Not yet: the UI lands on Day 2-3. The deployed URL goes here once it exists.
+The form and the report page, rendered from this build:
+
+![The workload form](docs/form.png)
+
+![The report page](docs/report.png)
+
+A third screenshot of the deployed share page, and the demo video link, land with the deploy.
