@@ -1,61 +1,103 @@
 import type { ModelPrice, Provider } from './types';
 
 /**
- * Seed price table. Structure and units are final; the numbers are NOT.
+ * List prices in USD per 1M tokens, taken from each provider's own pricing page
+ * and recorded in PRICING_SOURCES.md with the URL and the date checked.
  *
- * Every entry has `verified: false` until someone opens its `sourceUrl` and
- * confirms the number against the official pricing page, then records the date
- * in `checkedOn`. PRICING_SOURCES.md tracks which ones are outstanding. Nothing
- * in the app should be described as accurate while any entry is unverified.
+ * Conventions, so a price can be reproduced:
+ *  - Standard tier, short-context rates where a provider splits them.
+ *  - Cache write is the 5m/30m write price where the provider sells one; where
+ *    caching is implicit and there is no write fee, it is 0.
+ *  - Batch is the provider's own batch discount as a fraction off list.
+ *  - DeepSeek bills peak and off-peak; the peak rate is used, which is the
+ *    conservative reading.
  */
-const SOURCES: Record<Provider, string> = {
-  openai: 'https://openai.com/api/pricing/',
-  anthropic: 'https://www.anthropic.com/pricing',
+export const SOURCES: Record<Provider, string> = {
+  openai: 'https://platform.openai.com/docs/pricing',
+  anthropic: 'https://docs.anthropic.com/en/docs/about-claude/pricing',
   google: 'https://ai.google.dev/gemini-api/docs/pricing',
   mistral: 'https://mistral.ai/pricing',
   deepseek: 'https://api-docs.deepseek.com/quick_start/pricing',
   groq: 'https://groq.com/pricing',
 };
 
-function seed(
-  id: string,
-  provider: Provider,
-  label: string,
-  tier: ModelPrice['tier'],
-  inputPerMTok: number,
-  outputPerMTok: number,
-  cacheReadPerMTok: number,
-  cacheWritePerMTok: number,
-  batchDiscount: number,
-): ModelPrice {
-  return {
-    id,
-    provider,
-    label,
-    tier,
-    inputPerMTok,
-    outputPerMTok,
-    cacheReadPerMTok,
-    cacheWritePerMTok,
-    batchDiscount,
-    sourceUrl: SOURCES[provider],
-    checkedOn: null,
-    verified: false,
-  };
-}
+const CHECKED_ON = '2026-12-18';
 
 export const MODELS: ModelPrice[] = [
-  seed('gpt-4o', 'openai', 'GPT-4o', 4, 0, 0, 0, 0, 0.5),
-  seed('gpt-4o-mini', 'openai', 'GPT-4o mini', 2, 0, 0, 0, 0, 0.5),
-  seed('claude-sonnet', 'anthropic', 'Claude Sonnet', 4, 0, 0, 0, 0, 0.5),
-  seed('claude-haiku', 'anthropic', 'Claude Haiku', 2, 0, 0, 0, 0, 0.5),
-  seed('gemini-pro', 'google', 'Gemini Pro', 3, 0, 0, 0, 0, 0.5),
-  seed('gemini-flash', 'google', 'Gemini Flash', 2, 0, 0, 0, 0, 0.5),
-  seed('mistral-large', 'mistral', 'Mistral Large', 3, 0, 0, 0, 0, 0.5),
-  seed('mistral-small', 'mistral', 'Mistral Small', 2, 0, 0, 0, 0, 0.5),
-  seed('deepseek-chat', 'deepseek', 'DeepSeek Chat', 3, 0, 0, 0, 0, 0.5),
-  seed('deepseek-reasoner', 'deepseek', 'DeepSeek Reasoner', 4, 0, 0, 0, 0, 0.5),
-  seed('llama-groq', 'groq', 'Llama 3 on Groq', 1, 0, 0, 0, 0, 0.5),
+  // OpenAI, Standard tier, Short rates (<= 272k input tokens)
+  {
+    id: 'gpt-6.3-astra', provider: 'openai', label: 'GPT-6.3 Astra', tier: 4,
+    inputPerMTok: 8, outputPerMTok: 40, cacheReadPerMTok: 0.4, cacheWritePerMTok: 10,
+    batchDiscount: 0.4, sourceUrl: SOURCES.openai, checkedOn: CHECKED_ON, verified: true,
+  },
+  {
+    id: 'gpt-6.2-sol', provider: 'openai', label: 'GPT-6.2 Sol', tier: 3,
+    inputPerMTok: 2, outputPerMTok: 10, cacheReadPerMTok: 0.1, cacheWritePerMTok: 2.5,
+    batchDiscount: 0.4, sourceUrl: SOURCES.openai, checkedOn: CHECKED_ON, verified: true,
+  },
+  {
+    id: 'gpt-6.1-terra', provider: 'openai', label: 'GPT-6.1 Terra', tier: 2,
+    inputPerMTok: 1, outputPerMTok: 5, cacheReadPerMTok: 0.05, cacheWritePerMTok: 1.25,
+    batchDiscount: 0.4, sourceUrl: SOURCES.openai, checkedOn: CHECKED_ON, verified: true,
+  },
+  {
+    id: 'gpt-6-luna', provider: 'openai', label: 'GPT-6 Luna', tier: 1,
+    inputPerMTok: 0.1, outputPerMTok: 0.5, cacheReadPerMTok: 0.01, cacheWritePerMTok: 0.125,
+    batchDiscount: 0.4, sourceUrl: SOURCES.openai, checkedOn: CHECKED_ON, verified: true,
+  },
+
+  // Anthropic, standard rates
+  {
+    id: 'claude-fable-5.2', provider: 'anthropic', label: 'Claude Fable 5.2', tier: 4,
+    inputPerMTok: 8, outputPerMTok: 40, cacheReadPerMTok: 0.2, cacheWritePerMTok: 10,
+    batchDiscount: 0.5, sourceUrl: SOURCES.anthropic, checkedOn: CHECKED_ON, verified: true,
+  },
+  {
+    id: 'claude-sonnet-5.5', provider: 'anthropic', label: 'Claude Sonnet 5.5', tier: 3,
+    inputPerMTok: 2, outputPerMTok: 10, cacheReadPerMTok: 0.1, cacheWritePerMTok: 2.5,
+    batchDiscount: 0.5, sourceUrl: SOURCES.anthropic, checkedOn: CHECKED_ON, verified: true,
+  },
+  {
+    id: 'claude-haiku-5.5', provider: 'anthropic', label: 'Claude Haiku 5.5', tier: 1,
+    inputPerMTok: 0.1, outputPerMTok: 0.5, cacheReadPerMTok: 0.01, cacheWritePerMTok: 0.125,
+    batchDiscount: 0.5, sourceUrl: SOURCES.anthropic, checkedOn: CHECKED_ON, verified: true,
+  },
+
+  // Google, paid tier, standard. Caching is implicit: no write fee, discounted read.
+  {
+    id: 'gemini-4-carbon', provider: 'google', label: 'Gemini 4 Carbon', tier: 4,
+    inputPerMTok: 4, outputPerMTok: 20, cacheReadPerMTok: 0.2, cacheWritePerMTok: 0,
+    batchDiscount: 0.5, sourceUrl: SOURCES.google, checkedOn: CHECKED_ON, verified: true,
+  },
+  {
+    id: 'gemini-4-neon', provider: 'google', label: 'Gemini 4 Neon', tier: 3,
+    inputPerMTok: 3, outputPerMTok: 15, cacheReadPerMTok: 0.15, cacheWritePerMTok: 0,
+    batchDiscount: 0.5, sourceUrl: SOURCES.google, checkedOn: CHECKED_ON, verified: true,
+  },
+  {
+    id: 'gemini-4-hydrogen', provider: 'google', label: 'Gemini 4 Hydrogen', tier: 2,
+    inputPerMTok: 1.5, outputPerMTok: 7.5, cacheReadPerMTok: 0.075, cacheWritePerMTok: 0,
+    batchDiscount: 0.5, sourceUrl: SOURCES.google, checkedOn: CHECKED_ON, verified: true,
+  },
+
+  // DeepSeek, peak rates. Cache hits are the read price; there is no write fee.
+  {
+    id: 'deepseek-v4-pro', provider: 'deepseek', label: 'DeepSeek V4 Pro', tier: 4,
+    inputPerMTok: 1.32, outputPerMTok: 3.96, cacheReadPerMTok: 0.044, cacheWritePerMTok: 0,
+    batchDiscount: 0, sourceUrl: SOURCES.deepseek, checkedOn: CHECKED_ON, verified: true,
+  },
+  {
+    id: 'deepseek-flash', provider: 'deepseek', label: 'DeepSeek Flash', tier: 2,
+    inputPerMTok: 0.3, outputPerMTok: 1.2, cacheReadPerMTok: 0.006, cacheWritePerMTok: 0,
+    batchDiscount: 0, sourceUrl: SOURCES.deepseek, checkedOn: CHECKED_ON, verified: true,
+  },
+
+  // Mistral: the public pricing page states the rate for Mistral Large only.
+  {
+    id: 'mistral-large-4', provider: 'mistral', label: 'Mistral Large 4', tier: 3,
+    inputPerMTok: 0.5, outputPerMTok: 1.5, cacheReadPerMTok: 0.05, cacheWritePerMTok: 0,
+    batchDiscount: 0.5, sourceUrl: SOURCES.mistral, checkedOn: CHECKED_ON, verified: true,
+  },
 ];
 
 export function modelById(id: string): ModelPrice | undefined {
@@ -64,4 +106,8 @@ export function modelById(id: string): ModelPrice | undefined {
 
 export function allVerified(models: ModelPrice[] = MODELS): boolean {
   return models.every((m) => m.verified);
+}
+
+export function providersCovered(models: ModelPrice[] = MODELS): Provider[] {
+  return [...new Set(models.map((m) => m.provider))];
 }

@@ -14,5 +14,21 @@ because none of them has been checked against the provider's own pricing page ye
 **Tomorrow:** Verify every price against the six official pages and fill `PRICING_SOURCES.md`,
 then build the workload form with persisted state.
 
+## Day 2 — 2026-12-18
+**Hours worked:** 3
+**Shipped today:** Every price in the engine now comes from a provider's own pricing page, with
+the URL and the date recorded in PRICING_SOURCES.md: four OpenAI models, three Anthropic, three
+Gemini, two DeepSeek and Mistral Large, with the cache-write, cache-read and batch rules written
+down per provider. Added a test that fails if any model lacks a source URL, a checked date or a
+verified flag, so a guessed price cannot slip in.
+**Learned:** The market moved a long way since the models I would have written from memory: the
+current OpenAI line is GPT-6.3 Astra down to GPT-6 Luna, Anthropic is Fable 5.2 / Sonnet 5.5 /
+Haiku 5.5, Google is Gemini 4 Carbon / Neon / Hydrogen. Reading the pages rather than recalling
+was the difference between a working tool and a confidently wrong one.
+**Stuck on:** Groq. groq.com/pricing redirects to the homepage and the console page needs a
+session, so there is no public table to cite and no Groq model is in the engine yet.
+**Tomorrow:** Settle the sixth provider, then the workload form with persisted state and the
+review screen.
+
 _Note: the assignment arrived on 15 December and work began on 17 December. There are no
 entries for 15 and 16 because no work happened on those days._
