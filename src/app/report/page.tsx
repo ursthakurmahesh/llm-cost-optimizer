@@ -17,13 +17,16 @@ export default function ReportPage() {
   const [view, setView] = useState<ReportView | null>(null);
   const [empty, setEmpty] = useState(false);
 
+  // localStorage only exists on the client, so the saved workload cannot be part
+  // of the initial state without breaking server rendering. Reading it after
+  // mount is the correct place, which is why the rule is disabled here.
   useEffect(() => {
     const state = loadFormState(window.localStorage);
     if (!state) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setEmpty(true);
       return;
     }
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setView(buildReportView(computeReport(state.lines.map(toWorkloadLine))));
   }, []);
 
