@@ -9,6 +9,9 @@ import { buildReportView, type ReportView } from '@/lib/reportView';
 import { loadFormState, toWorkloadLine } from '@/lib/workloadForm';
 
 const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+// The ladder shows cents so the subtraction reconciles exactly on screen.
+const money2 = (n: number) =>
+  `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 export default function ReportPage() {
   const [view, setView] = useState<ReportView | null>(null);
@@ -74,15 +77,35 @@ export default function ReportPage() {
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="font-medium">{line.label}</h3>
               <p className="text-sm text-neutral-600">
-                {money(line.currentMonthlyCost)} to {money(line.optimisedMonthlyCost)} a month
+                You pay {money(line.currentMonthlyCost)}/mo today
               </p>
             </div>
-            <p className="mt-1 text-sm text-neutral-700">
-              {modelLabel(line.fromModelId)} to {modelLabel(line.toModelId)}
-            </p>
             <p className="mt-2 text-neutral-800">{line.reason}</p>
 
-            <div className="mt-4 overflow-x-auto">
+            <dl className="mt-4 space-y-1 rounded-lg bg-neutral-50 p-4 text-sm">
+              <div className="flex justify-between gap-4">
+                <dt>
+                  Switch {modelLabel(line.fromModelId)} to {modelLabel(line.toModelId)}
+                </dt>
+                <dd className="tabular-nums">{money2(line.afterModelSwapCost)}/mo</dd>
+              </div>
+              {line.leversAfterSwap.map((lever) => (
+                <div key={lever.lever} className="flex justify-between gap-4 text-neutral-600">
+                  <dt>then {lever.lever.toLowerCase()}</dt>
+                  <dd className="tabular-nums">-{money2(lever.saving)}/mo</dd>
+                </div>
+              ))}
+              <div className="flex justify-between gap-4 border-t border-neutral-200 pt-1 font-medium">
+                <dt>After every lever</dt>
+                <dd className="tabular-nums">{money2(line.optimisedMonthlyCost)}/mo</dd>
+              </div>
+            </dl>
+
+            <p className="mt-4 text-sm text-neutral-500">
+              Cheapest models that clear your bar, at list price before caching, batch and
+              routing:
+            </p>
+            <div className="mt-2 overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="text-neutral-500">
                   <tr>
@@ -96,7 +119,7 @@ export default function ReportPage() {
                   {line.options.map((o) => (
                     <tr key={o.modelId} className="border-t border-neutral-100">
                       <td className="py-2 pr-4">{modelLabel(o.modelId)}</td>
-                      <td className="py-2 pr-4">{money(o.monthlyCost)}</td>
+                      <td className="py-2 pr-4 tabular-nums">{money(o.monthlyCost)}</td>
                       <td className="py-2 pr-4">{o.tier}/4</td>
                       <td className="py-2 text-neutral-600">{o.tradeoff}</td>
                     </tr>

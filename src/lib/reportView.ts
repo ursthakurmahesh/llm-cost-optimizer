@@ -13,10 +13,14 @@ export interface LineRow {
   fromModelId: string;
   toModelId: string;
   currentMonthlyCost: number;
+  /** What the line costs on the recommended model, before the other levers. */
+  afterModelSwapCost: number;
   optimisedMonthlyCost: number;
   monthlySaving: number;
   reason: string;
-  levers: { lever: string; saving: number }[];
+  /** Levers applied after the model swap, so the ladder adds up to the total. */
+  leversAfterSwap: { lever: string; saving: number }[];
+  leversAfterSwapTotal: number;
   options: { modelId: string; monthlyCost: number; tier: number; tradeoff: string }[];
 }
 
@@ -64,18 +68,25 @@ export function buildReportView(report: ReportResult): ReportView {
     }))
     .sort((a, b) => b.monthlySaving - a.monthlySaving);
 
-  const lines: LineRow[] = report.lines.map((line: LineResult) => ({
-    lineId: line.lineId,
-    label: line.label,
-    fromModelId: line.currentModelId,
-    toModelId: line.recommendedModelId,
-    currentMonthlyCost: line.currentMonthlyCost,
-    optimisedMonthlyCost: line.optimisedMonthlyCost,
-    monthlySaving: line.monthlySaving,
-    reason: line.reason,
-    levers: line.levers.map((l) => ({ lever: LEVER_LABELS[l.lever], saving: round2(l.monthlySaving) })),
-    options: line.options,
-  }));
+  const lines: LineRow[] = report.lines.map((line: LineResult) => {
+    const afterSwap = line.levers
+      .filter((l) => l.lever !== 'downgrade')
+      .map((l) => ({ lever: LEVER_LABELS[l.lever], saving: round2(l.monthlySaving) }));
+    return {
+      lineId: line.lineId,
+      label: line.label,
+      fromModelId: line.currentModelId,
+      toModelId: line.recommendedModelId,
+      currentMonthlyCost: line.currentMonthlyCost,
+      afterModelSwapCost: line.afterModelSwapCost,
+      optimisedMonthlyCost: line.optimisedMonthlyCost,
+      monthlySaving: line.monthlySaving,
+      reason: line.reason,
+      leversAfterSwap: afterSwap,
+      leversAfterSwapTotal: round2(afterSwap.reduce((sum, l) => sum + l.saving, 0)),
+      options: line.options,
+    };
+  });
 
   return {
     headline: {

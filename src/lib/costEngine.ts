@@ -143,6 +143,7 @@ export function computeLine(line: WorkloadLine, models: ModelPrice[] = MODELS): 
     currentModelId: currentModel.id,
     recommendedModelId: recommended.id,
     currentMonthlyCost: round2(currentCost),
+    afterModelSwapCost: round2(afterDowngrade),
     optimisedMonthlyCost: round2(optimised),
     monthlySaving: round2(monthlySaving),
     annualSaving: round2(monthlySaving * 12),

@@ -45,6 +45,12 @@ ordered with the ones that clear the quality bar first, cheapest first, because 
 model above the recommendation reads as a bug even when the maths is right. Verified by
 rendering both pages in headless Chromium at 1280px and looking at the images, which is how that
 ordering bug was caught. 23 tests, typecheck, lint and build all green.
+**Fixed after review:** the line header showed the total after every lever next to a table that
+showed the model-swap price, so the page contradicted itself: "$1,136 to $16 a month" above an
+option listed at $38. Each line now shows the ladder explicitly, model swap, then each lever,
+then the total, in cents so the subtraction reconciles on screen, and the table is labelled as
+list price before caching, batch and routing. Two tests now pin it: the ladder must equal the
+total, and the swap cost must equal the recommended row in the table.
 **Learned:** Numbers that are correct can still read as wrong. The first render put GPT-6 Luna at
 $14 above DeepSeek Flash at $38 as the recommendation, and no unit test would have flagged it.
 **Stuck on:** Groq is still out of the engine, so the tool covers five of the six providers.

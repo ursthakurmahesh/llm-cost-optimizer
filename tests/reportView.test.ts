@@ -61,3 +61,24 @@ describe('report view model', () => {
     expect(view.verdict.cta).toBe('meterline');
   });
 });
+
+describe('the line ladder reconciles with the table', () => {
+  it('model swap cost minus the later levers equals the optimised total', () => {
+    const view = buildReportView(computeReport([line()], models));
+    for (const row of view.lines) {
+      expect(row.afterModelSwapCost - row.leversAfterSwapTotal).toBeCloseTo(
+        row.optimisedMonthlyCost,
+        1,
+      );
+    }
+  });
+
+  it('the model swap cost equals the recommended option in the table', () => {
+    const view = buildReportView(computeReport([line()], models));
+    for (const row of view.lines) {
+      const recommended = row.options.find((o) => o.modelId === row.toModelId);
+      expect(recommended).toBeDefined();
+      expect(recommended!.monthlyCost).toBeCloseTo(row.afterModelSwapCost, 1);
+    }
+  });
+});

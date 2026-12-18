@@ -65,6 +65,8 @@ export interface LineResult {
   currentModelId: string;
   recommendedModelId: string;
   currentMonthlyCost: number;
+  /** Cost on the recommended model, before caching, batch, routing and committed capacity. */
+  afterModelSwapCost: number;
   optimisedMonthlyCost: number;
   monthlySaving: number;
   annualSaving: number;
