@@ -14,7 +14,7 @@ interface ShareResponse {
  * recomputed there, so the numbers behind a shared URL never come from the
  * browser. What comes back is an id and a URL, nothing else.
  */
-export function SharePanel() {
+export function SharePanel({ onCreated }: { onCreated?: (id: string) => void } = {}) {
   const [busy, setBusy] = useState(false);
   const [url, setUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -40,6 +40,7 @@ export function SharePanel() {
         return;
       }
       setUrl(data.url);
+      if (data.id) onCreated?.(data.id);
     } catch {
       setError('Could not reach the server. Try again.');
     } finally {

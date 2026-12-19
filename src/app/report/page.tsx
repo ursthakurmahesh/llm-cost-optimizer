@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { LeverChart } from '@/components/LeverChart';
+import { LeadForm } from '@/components/LeadForm';
 import { SharePanel } from '@/components/SharePanel';
 import { computeReport } from '@/lib/costEngine';
 import { MODELS } from '@/lib/pricing';
@@ -17,6 +18,7 @@ const money2 = (n: number) =>
 export default function ReportPage() {
   const [view, setView] = useState<ReportView | null>(null);
   const [empty, setEmpty] = useState(false);
+  const [reportId, setReportId] = useState<string | null>(null);
 
   // localStorage only exists on the client, so the saved workload cannot be part
   // of the initial state without breaking server rendering. Reading it after
@@ -145,12 +147,13 @@ export default function ReportPage() {
         )}
         {view.verdict.cta === 'notify' && (
           <p className="mt-3 text-sm text-neutral-600">
-            Email signup for price-drop alerts lands with the lead capture step.
+            Use the signup below and we will only write when the prices behind this report change.
           </p>
         )}
       </section>
 
-      <SharePanel />
+      <SharePanel onCreated={setReportId} />
+      <LeadForm reportId={reportId} kind={view.verdict.cta === 'notify' ? 'notify' : 'report'} />
 
       <p className="mt-8 text-xs text-neutral-500">
         Prices are list prices checked against each provider&apos;s own pricing page, and the
