@@ -98,6 +98,29 @@ export const MODELS: ModelPrice[] = [
     inputPerMTok: 0.5, outputPerMTok: 1.5, cacheReadPerMTok: 0.05, cacheWritePerMTok: 0,
     batchDiscount: 0.5, sourceUrl: SOURCES.mistral, checkedOn: CHECKED_ON, verified: true,
   },
+
+  // Groq, the hosted open-weight provider. Groq publishes two priced text models;
+  // its Llama lines are contact-sales only, so there is no third rate to cite and
+  // none is invented. Groq documents no prompt-cache read discount, so caching
+  // contributes nothing on these models rather than being guessed at.
+  {
+    id: 'groq-gpt-oss-120b', provider: 'groq', label: 'GPT-OSS 120B on Groq', tier: 3,
+    inputPerMTok: 0.33, outputPerMTok: 0.71, cacheReadPerMTok: 0, cacheWritePerMTok: 0,
+    batchDiscount: 0, sourceUrl: SOURCES.groq, checkedOn: CHECKED_ON, verified: true,
+  },
+  {
+    id: 'groq-gpt-oss-20b', provider: 'groq', label: 'GPT-OSS 20B on Groq', tier: 1,
+    inputPerMTok: 0.17, outputPerMTok: 0.36, cacheReadPerMTok: 0, cacheWritePerMTok: 0,
+    batchDiscount: 0, sourceUrl: SOURCES.groq, checkedOn: CHECKED_ON, verified: true,
+  },
+
+  // Google's smallest current model. The $0.75/$3.75 rate is a published
+  // promotional rate that runs to 31 December 2026, then doubles to $1.50/$7.50.
+  {
+    id: 'gemini-3.8-flash', provider: 'google', label: 'Gemini 3.8 Flash', tier: 1,
+    inputPerMTok: 0.75, outputPerMTok: 3.75, cacheReadPerMTok: 0.075, cacheWritePerMTok: 0,
+    batchDiscount: 0.5, sourceUrl: SOURCES.google, checkedOn: CHECKED_ON, verified: true,
+  },
 ];
 
 export function modelById(id: string): ModelPrice | undefined {

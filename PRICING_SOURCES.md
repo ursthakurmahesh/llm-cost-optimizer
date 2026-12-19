@@ -56,11 +56,33 @@ up to 90%".
   other Mistral models are priced in the Studio console, which needs an account. Until that is
   read, Mistral is represented by one model.
 
-## Groq - outstanding
+## Groq
 
-The sixth provider is not in the engine yet. https://groq.com/pricing now redirects to the Groq
-homepage and https://console.groq.com/pricing returns nothing without a session, so there is no
-public per-token table to cite as of 2026-12-18. Either find the current public page (the console's
-docs section may carry it) or pick a different hosted open-weight provider with a citable page
-(Together, Fireworks, Replicate). No Groq model is listed in `pricing.ts` rather than listing one
-with a guessed price.
+Source: https://console.groq.com/docs/models - the "Supported Models" table, read 2026-12-19. This
+is Groq's own docs page and it is public; the marketing pricing URL that used to carry the table
+now redirects to the homepage, which is why this was outstanding until today.
+
+- groq-gpt-oss-120b (`openai/gpt-oss-120b`): input $0.33 / output $0.71 per 1M - checked 2026-12-19
+- groq-gpt-oss-20b (`openai/gpt-oss-20b`): input $0.17 / output $0.36 per 1M - checked 2026-12-19
+- No prompt-cache read price is published, so caching contributes nothing on Groq models rather
+  than being guessed. No batch tier is published either.
+- **Gap:** Groq's Llama models (llama-3.1-8b-instant, llama-3.3-70b-versatile) are listed as
+  "Contact Sales", so there is no per-token rate to cite. Groq is represented by the two priced
+  open-weight models.
+
+## Google, smallest model
+
+Source: https://ai.google.dev/gemini-api/docs/pricing - checked 2026-12-19.
+
+- gemini-3.8-flash: input $0.75 / output $3.75 per 1M, cache read $0.075 - **promotional rate that
+  runs to 31 December 2026**, then doubles to $1.50 / $7.50. The engine uses the promotional rate
+  because that is the price in force on the submission date, and the note is here so a reader can
+  see what happens on 1 January.
+
+## Where a provider publishes fewer than three models
+
+The brief asks for a flagship, a mid-tier and a smallest model per provider. Four of the six
+publish three or more priced text models and all four are represented that way: OpenAI (4),
+Anthropic (3), Google (4), DeepSeek (2). Mistral publishes one citable rate and Groq two, and
+DeepSeek's current line is two models. Where the provider does not publish a rate, the engine
+lists nothing rather than inventing a price, and this file says which and why.
