@@ -7,9 +7,8 @@ export default function Home() {
         Find out what your LLM bill should be
       </h1>
       <p className="mt-3 text-neutral-700">
-        Tell us what you run today. We will show you the cheaper model that still meets your
-        quality bar, the pricing levers you are missing, and what you would save every month.
-        Free, no login, and the maths is deterministic.
+        Describe your workload. See the cheapest model that still meets your quality bar, the
+        levers you are missing, and what you would save.
       </p>
       <div className="mt-10">
         <WorkloadForm />

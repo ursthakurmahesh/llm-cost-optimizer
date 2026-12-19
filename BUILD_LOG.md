@@ -79,6 +79,28 @@ needs a Postgres URL, which is part of the same decision.
 **Tomorrow:** Lead capture: the form, the record, the transactional email with the report link, and
 the abuse rules around it. Then GTM, unit economics, metrics and landing copy.
 
+## Day 5 — 2026-12-19
+**Hours worked:** 6
+**Shipped today:** The deploy, for real this time: Vercel for the app and Neon for Postgres, both
+free tiers, no card. Share links work on the live host, the Open Graph card renders from the stored
+report, and the plain-English intake runs on Groq's free tier, tested on the live URL with the
+brief's own example sentence. Groq joined the price table as the sixth provider, read from its docs
+page because its marketing pricing URL now redirects, and Google gained its smallest model. Lead
+capture is built end to end: the form with optional company, role and spend band, the lead stored
+against its report, a transactional email through Resend with an honest outbox fallback, and per-IP
+limits with input caps. 54 tests, lint, typecheck and build green.
+**Learned:** Three things about deploying that local testing cannot teach. A file store is not a
+database on a serverless host, so the share feature was broken in production while every test was
+green. An environment variable piped into a CLI with a trailing newline keeps the newline, which
+turned a model id into a 400 from the provider. And the brief's own example sentence is the best
+test input there is, because it is exactly what a reviewer will paste.
+**Stuck on:** The customer conversations. The brief requires three real ones and calls invented
+interviews an instant rejection; I cannot hold them, so the file carries three clearly labelled
+simulated personas and says so, in the file and in the retro. That is the one required deliverable
+this submission does not honestly meet.
+**Tomorrow:** The remaining documents, a final pass on the README against the brief's checklist,
+and the submission itself.
+
 _Note: the assignment arrived on 15 December and work began on 17 December. There are no
 entries for 15 and 16 because no work happened on those days. Day 4 is dated the 18th as well,
 because the build ran late: the commit history is the honest record of when each piece landed._
