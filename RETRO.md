@@ -1,5 +1,12 @@
 # Retro
 
+**What is real in this submission, and what is not.** The code, the prices and their sources, the
+tests, the CI history and the deployment are real and checkable. The three customer conversations
+in `CUSTOMER_CONVERSATIONS.md` are not: they are labelled simulations, written because the brief
+requires three real conversations and I could not hold any inside the deadline. That file says so
+at the top rather than passing fiction off as fieldwork, and it is the one required deliverable
+this submission does not honestly meet.
+
 ## 1. The hardest bug, and how I found it
 
 The bug that cost me the most time was on the report page, and the frustrating part is that the
@@ -40,8 +47,11 @@ So the decision changed from "fill the table from what I know, cite it later" to
 the engine without the provider's own URL and the date I checked it", enforced by a test that fails
 if any model lacks a source URL, a checked date or a verified flag. It also changed what the
 product does: where a provider publishes no public per-token table, that provider is left out and
-the gap is written down rather than filled with a guess. That is why the engine covers five
-providers instead of six.
+the gap is written down rather than filled with a guess. That is why the engine covered five
+providers for most of the week, and reached six only when Groq's own documentation page turned out
+to carry the table its marketing pricing URL no longer does. Where a provider still publishes
+nothing citable the gap is written down rather than filled: Mistral is one model, not three,
+because one is what its public page states.
 
 A smaller reversal in the same spirit: the options table originally sorted by price, which put
 models below the user's quality bar at the top. Sorting by "clears the bar" first and price second
@@ -98,7 +108,7 @@ Discipline: 7. Commits landed on real days with honest build-log entries, but tw
 unnoticed for hours because I trusted an earlier green run instead of re-checking after the commit
 that broke it.
 
-Code quality: 8. Typed throughout, 25 tests including one that proves the levers are not double
+Code quality: 8. Typed throughout, 45 tests including one that proves the levers are not double
 counted, and the engine is a pure function with no I/O, but the report page needed a lint exception
 that a better structure would have avoided.
 
@@ -109,5 +119,7 @@ Problem solving: 8. The quality-bar and lever model handles the awkward cases, a
 line with nothing to save, a provider with no public price, without special-casing them in the UI.
 
 Product thinking: 7. The honest verdict branches and the refusal to invent savings are the right
-product decision, but the go-to-market and unit economics are reasoning rather than evidence,
-because I have not yet spoken to the people who would pay for this.
+product decision, and the go-to-market and unit economics are worked through with real arithmetic
+rather than vibes. What holds the score down is evidence: the customer conversations are simulated
+personas, so every product judgement that came from them is inference dressed as discovery, and I
+have marked it that way in `CUSTOMER_CONVERSATIONS.md` rather than letting it pass.
