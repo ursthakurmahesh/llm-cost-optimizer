@@ -101,6 +101,25 @@ this submission does not honestly meet.
 **Tomorrow:** The remaining documents, a final pass on the README against the brief's checklist,
 and the submission itself.
 
+## Day 6 — 2026-12-20
+**Hours worked:** 3
+**Shipped today:** The submission pass. A 78-second screencast of the live site doing the whole
+flow, recorded from the deployed URL with a real intake call, and shipped with the submission as a
+link. Screenshots regenerated from the live host rather than a local build, so what a reviewer sees
+in the README is what the URL serves. The README now carries the demo link, the live URL, the six
+decisions and the honest limits. Small copy fix on the landing page so the subheadline is the 23
+words the landing copy file claims it is.
+**Learned:** Recording a demo is a test. Watching the recording back showed the intake taking long
+enough that the page looks frozen, which is the one thing a visitor will judge the AI feature on,
+and it is now on the list as the next thing to fix rather than something a unit test would ever
+have surfaced.
+**Stuck on:** Transactional email still goes to an outbox rather than an inbox. Resend's signup
+would not complete in the automation browser and its Google sign-in needs a popup this session
+cannot open, so the lead form stores the lead and says plainly that the email could not be sent.
+The brief allows any provider; the code is provider-agnostic and one environment variable away.
+**Tomorrow:** The final commit that makes five distinct days, the submission form, and removing the
+deploy key from his GitHub account.
+
 _Note: the assignment arrived on 15 December and work began on 17 December. There are no
 entries for 15 and 16 because no work happened on those days. Day 4 is dated the 18th as well,
 because the build ran late: the commit history is the honest record of when each piece landed._
