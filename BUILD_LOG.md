@@ -120,6 +120,28 @@ The brief allows any provider; the code is provider-agnostic and one environment
 **Tomorrow:** The final commit that makes five distinct days, the submission form, and removing the
 deploy key from his GitHub account.
 
+## Day 7 — 2026-12-21
+
+**Shipped:** The one thing the demo recording exposed. During the model call the intake sat still
+with only the button label changed, which reads as a frozen page to anyone who was not told to wait.
+There is now a status line under the button — a pulsing dot and "Reading your description. This
+takes five to ten seconds." — in a `role="status"` region, so it is announced as well as seen. It
+clears when the form fills or the error appears.
+
+**Checked:** 54 tests still pass, lint, typecheck and the production build are clean, and the change
+is one component with no new dependency. The deployed URL is redeployed from this commit.
+
+**Submitted:** The assignment form, with the repo URL, the live URL and the demo link, and then the
+Internshala chat marked submitted with the same links so the portal stops saying the assignment is
+pending. Both point at the same work; the Google form is the one Credex asked for in the chat, the
+Internshala button is the portal's tracking step around it.
+
+**Removed:** The deploy key added to his GitHub account on 18 December, now that the last push is in.
+
+**Honest closing note:** The three customer conversations remain labelled simulations, and the retro
+says so in its first paragraph. Everything else in this submission is checkable: the prices carry
+sources and dates, the tests run in CI, and the URL serves the build described here.
+
 _Note: the assignment arrived on 15 December and work began on 17 December. There are no
 entries for 15 and 16 because no work happened on those days. Day 4 is dated the 18th as well,
 because the build ran late: the commit history is the honest record of when each piece landed._

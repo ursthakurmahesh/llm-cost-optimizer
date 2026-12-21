@@ -89,6 +89,15 @@ export function IntakeBox({ onApply }: Props) {
           {text.length}/{MAX_INTAKE_CHARS}
         </span>
       </div>
+      {busy && (
+        <p className="mt-3 flex items-center gap-2 text-sm text-neutral-600" role="status">
+          <span
+            aria-hidden="true"
+            className="inline-block h-2 w-2 animate-pulse rounded-full bg-neutral-500"
+          />
+          Reading your description. This takes five to ten seconds.
+        </p>
+      )}
       {message && (
         <p className="mt-3 text-sm text-neutral-800" role="status">
           {message}
